@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Timer · 计时器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark"></div>
+          <span class="brand-text">Focus Timer</span>
+        </div>
+        <div class="system-time" id="systemTime">--:--</div>
+      </header>
+
+      <main class="app-main">
+        <section class="timer-card">
+          <div class="timer-card-top">
+            <div class="pill-switch" role="tablist">
+              <button
+                class="pill-switch-item is-active"
+                data-mode="stopwatch"
+                role="tab"
+                aria-selected="true"
+              >
+                正计时
+              </button>
+              <button
+                class="pill-switch-item"
+                data-mode="countdown"
+                role="tab"
+                aria-selected="false"
+              >
+                倒计时
+              </button>
+            </div>
+          </div>
+
+          <button class="time-display" id="timeDisplay" aria-label="点击开始或暂停计时">
+            <span class="time-main" id="timeMain">00:00.00</span>
+            <span class="time-sub" id="timeSub">已就绪</span>
+          </button>
+
+          <div class="countdown-config" id="countdownConfig">
+            <label class="field-label">倒计时时长</label>
+            <div class="countdown-inputs">
+              <div class="time-input">
+                <input
+                  type="number"
+                  id="minutesInput"
+                  min="0"
+                  max="599"
+                  value="0"
+                  inputmode="numeric"
+                />
+                <span>分</span>
+              </div>
+              <div class="time-input">
+                <input
+                  type="number"
+                  id="secondsInput"
+                  min="0"
+                  max="59"
+                  value="30"
+                  inputmode="numeric"
+                />
+                <span>秒</span>
+              </div>
+              <button class="ghost-btn" id="applyCountdown">设置</button>
+            </div>
+            <p class="countdown-hint">先设置时长，再点击时间开始倒计时。</p>
+          </div>
+
+          <div class="controls-row">
+            <button class="control-btn ghost-btn" id="lapBtn" disabled>分隔</button>
+            <button class="control-btn primary" id="startPauseBtn">开始</button>
+            <button class="control-btn ghost-btn" id="resetBtn" disabled>重置</button>
+          </div>
+
+          <div class="laps" id="laps">
+            <div class="laps-header">
+              <span>圈数</span>
+              <span>用时</span>
+              <span>总计</span>
+            </div>
+            <div class="laps-body" id="lapsBody"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>受 Apple 风格启发的极简计时器 · 本地运行，无任何数据上传。</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
